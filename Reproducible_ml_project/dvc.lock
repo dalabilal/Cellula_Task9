@@ -33,7 +33,7 @@ stages:
     params:
       config/params.yaml:
         model:
-          type: random_forest
+          type: linear_regression
           n_estimators: 300
           max_depth: 5
         seed: 42
@@ -45,8 +45,8 @@ stages:
       size: 49198
     - path: models/model.pkl
       hash: md5
-      md5: cfb2ebcdc90981afa98e59d69ee06478
-      size: 1273841
+      md5: f4f08952ce198b73e365730db6508737
+      size: 1191
   evaluate:
     cmd: python src/evaluate.py
     deps:
@@ -56,8 +56,8 @@ stages:
       size: 49198
     - path: models/model.pkl
       hash: md5
-      md5: cfb2ebcdc90981afa98e59d69ee06478
-      size: 1273841
+      md5: f4f08952ce198b73e365730db6508737
+      size: 1191
     - path: src/evaluate.py
       hash: md5
       md5: c75caa26afcc44bad1988882977f114f
@@ -66,9 +66,9 @@ stages:
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: cbad8284b86b677a865647110f5243d7
-      size: 115
+      md5: c650efbeeff2675417b34658afec2e1b
+      size: 117
     - path: reports/pred_vs_actual.png
       hash: md5
-      md5: 7d2f8f91ec58e80f29683b61a762b52b
-      size: 26928
+      md5: e6bee3aa14cbe192dc91a258acc6f4aa
+      size: 33259
