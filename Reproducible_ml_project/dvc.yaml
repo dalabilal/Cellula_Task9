@@ -1,0 +1,31 @@
+stages:
+  preprocess:
+    cmd: python src/data_preprocessing.py
+    deps:
+      - src/data_preprocessing.py
+      - data/raw/data.csv
+    outs:
+      - data/processed/clean.csv
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - data/processed/clean.csv
+    params:
+      - config/params.yaml:
+          - seed
+          - test_size
+          - model
+    outs:
+      - models/model.pkl
+      - data/processed/test.csv
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - src/evaluate.py
+      - models/model.pkl
+      - data/processed/test.csv
+    metrics:
+      - reports/metrics.json
+    outs:
+      - reports/pred_vs_actual.png
